@@ -7,6 +7,11 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
+// If client build exists, serve it from /client/dist
+const clientDist = path.join(__dirname, 'client', 'dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+}
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -438,6 +443,31 @@ app.get('/api/summary', (req, res) => {
   });
 });
 
+// Server-Sent Events endpoint for real-time summary updates
+app.get('/api/stream-summary', (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders && res.flushHeaders();
+
+  const send = () => {
+    const examDate = new Date(liveSummary.examDate);
+    const now = new Date();
+    const distance = examDate - now;
+    const daysLeft = distance > 0 ? Math.ceil(distance / (1000 * 60 * 60 * 24)) : 0;
+    const payload = JSON.stringify({ ...liveSummary, daysLeft });
+    res.write(`data: ${payload}\n\n`);
+  };
+
+  // send initial
+  send();
+  const iv = setInterval(send, 3000);
+
+  req.on('close', () => {
+    clearInterval(iv);
+  });
+});
+
 app.post('/api/mock-tests/:id/submit', (req, res) => {
   const { id } = req.params;
   const { answers } = req.body;
@@ -465,7 +495,11 @@ app.post('/api/mock-tests/:id/submit', (req, res) => {
 });
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  // If client build exists, serve SPA index
+  if (fs.existsSync(clientDist)) {
+    return res.sendFile(path.join(clientDist, 'index.html'));
+  }
+  return res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(port, () => {

@@ -1,269 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GATE CSE Prep Portal</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GATE CSE Prep Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
 
-<body class="page-bg text-white">
-  <nav class="topbar">
-    <div class="nav-inner">
-      <div>
-        <h1>GATE CSE Prep Portal</h1>
-        <p>Live backend-powered study dashboard for GATE CSE.</p>
-      </div>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#subjects">Subjects</a>
-        <a href="#topics">Topics</a>
-        <a href="#pyqs">PYQs</a>
-        <a href="#papers">Papers</a>
-        <a href="#mock">Mocks</a>
-        <a href="#analytics">Analytics</a>
-      </div>
-    </div>
-  </nav>
-
-  <main>
-    <section id="home" class="hero-section">
-      <div class="hero-copy">
-        <span class="eyebrow">GATE CSE 2027</span>
-        <h2>Real-Time Preparation with Backend Services</h2>
-        <p>Study topics, revise past-year questions, and take live mock tests with a backend API powering the dashboard.</p>
-        <div class="hero-buttons">
-          <a class="primary-btn" href="#mock">Start Mock</a>
-          <a class="secondary-btn" href="#subjects">Browse Subjects</a>
-        </div>
-      </div>
-
-      <div class="hero-panel glass-panel">
-        <h3>Live Prep Summary</h3>
-        <div class="summary-grid">
-          <div>
-            <p class="summary-label">Next Mock</p>
-            <strong id="nextMock">Loading...</strong>
-          </div>
-          <div>
-            <p class="summary-label">Progress</p>
-            <strong id="progress">--%</strong>
-          </div>
-          <div>
-            <p class="summary-label">Focus Topic</p>
-            <strong id="focusTopic">Loading...</strong>
-          </div>
-          <div>
-            <p class="summary-label">Days Left</p>
-            <strong id="daysLeft">--</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="subjects" class="section-block">
-      <div class="section-header">
+  <body>
+    <nav class="topbar">
+      <div class="nav-inner">
         <div>
-          <p class="eyebrow">Core subjects</p>
-          <h2>Important GATE CSE Subjects</h2>
+          <h1>GATE CSE Prep</h1>
         </div>
-        <p class="section-description">Key subjects you must cover for a strong GATE CSE foundation.</p>
-      </div>
-
-      <div id="subjectGrid" class="card-grid"></div>
-    </section>
-
-    <section id="topics" class="section-block dark-block">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">High-weight topics</p>
-          <h2>Essential Topics for Revision</h2>
-        </div>
-        <p class="section-description">Must-practice topics across all GATE CSE domains.</p>
-      </div>
-
-      <div id="topicGrid" class="topic-grid"></div>
-    </section>
-
-    <section id="pyqs" class="section-block">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Past year questions</p>
-          <h2>GATE CSE PYQs</h2>
-        </div>
-        <p class="section-description">Actual past-year questions from GATE CSE papers with answer review.</p>
-      </div>
-
-      <div id="pyqList" class="pyq-list"></div>
-    </section>
-
-    <section id="papers" class="section-block dark-block">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Year-wise PDF papers</p>
-          <h2>GATE CSE Paper PDFs</h2>
-        </div>
-        <p class="section-description">Download past-year PDF papers and upload your own year-wise documents.</p>
-      </div>
-
-      <div id="paperGrid" class="card-grid"></div>
-
-      <div class="glass-panel upload-panel">
-        <h3>Upload year-wise PDF</h3>
-        <form id="uploadForm" class="upload-form">
-          <label>
-            Year
-            <input name="year" type="text" required placeholder="2024" />
-          </label>
-          <label>
-            PDF File
-            <input name="pdf" type="file" accept="application/pdf" required />
-          </label>
-          <button class="primary-btn" type="submit">Upload PDF</button>
-          <p id="uploadStatus" class="upload-status"></p>
-        </form>
-      </div>
-    </section>
-
-    <section id="mock" class="section-block dark-block">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Mock tests</p>
-          <h2>Attempt Full-Length Mock Papers</h2>
-        </div>
-        <p class="section-description">Simulate the exam environment and review results instantly.</p>
-      </div>
-
-      <div id="mockGrid" class="card-grid"></div>
-
-      <div id="testPanel" class="glass-panel hidden">
-        <div class="test-header">
-          <div>
-            <h3 id="testTitle">Mock Test</h3>
-            <p id="testDescription">Answer the questions below.</p>
-          </div>
-          <button id="closeTest" class="ghost-btn">Close</button>
-        </div>
-        <form id="testForm" class="test-form"></form>
-        <div class="test-actions">
-          <button id="submitTest" class="primary-btn">Submit Answers</button>
-          <div id="testResult" class="test-result"></div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/explore">Explore</a>
+          <a href="/subjects">Subjects</a>
+          <a href="/papers">Papers</a>
+          <a href="/mock">Mocks</a>
         </div>
       </div>
-    </section>
-
-    <section id="analytics" class="section-block">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">Track performance</p>
-          <h2>Analytics & Progress</h2>
+        <div class="time-block">
+          <span id="timeNow">--:--:--</span>
         </div>
-        <p class="section-description">Visualize your mock test performance and subject strengths.</p>
-      </div>
+      </nav>
 
-      <div class="analytics-grid">
-        <div class="glass-panel analytics-card">
-          <h3>Accuracy Trend</h3>
-          <canvas id="accuracyChart"></canvas>
-        </div>
-        <div class="glass-panel analytics-card">
-          <h3>Weak Topics</h3>
-          <ul id="weakTopics" class="topic-list"></ul>
-        </div>
-      </div>
-    </section>
-  </main>
+    <main id="app"></main>
 
-  <script src="script.js"></script>
-</body>
-</html>
-
-            <div class="glass p-8">
-                <canvas id="accuracyChart"></canvas>
-            </div>
-
-            <div class="glass p-8 flex flex-col justify-center">
-                <h3 class="text-3xl font-bold mb-6">
-                    Predicted Rank
-                </h3>
-
-                <h1 class="text-7xl font-bold text-cyan-400">
-                    AIR 145
-                </h1>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- RESOURCES -->
-    <section id="resources" class="py-20 px-10">
-        <h2 class="heading">Resources</h2>
-
-        <div class="grid md:grid-cols-3 gap-8 mt-12">
-
-            <div class="resource-card">
-                <h3>Books</h3>
-                <p>CLRS, Galvin, Korth</p>
-            </div>
-
-            <div class="resource-card">
-                <h3>Video Lectures</h3>
-                <p>GO Classes, Gate Smashers</p>
-            </div>
-
-            <div class="resource-card">
-                <h3>Short Notes</h3>
-                <p>Formula PDFs + Revision Sheets</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- AI FEATURES -->
-    <section class="bg-gray-950 py-20 px-10">
-        <h2 class="heading">AI Features</h2>
-
-        <div class="grid md:grid-cols-3 gap-10 mt-12">
-
-            <div class="glass p-8">
-                <h3 class="text-2xl font-bold mb-4">
-                    AI Doubt Solver
-                </h3>
-
-                <p>
-                    Ask doubts instantly using AI.
-                </p>
-            </div>
-
-            <div class="glass p-8">
-                <h3 class="text-2xl font-bold mb-4">
-                    Smart Study Planner
-                </h3>
-
-                <p>
-                    Personalized study schedule.
-                </p>
-            </div>
-
-            <div class="glass p-8">
-                <h3 class="text-2xl font-bold mb-4">
-                    Weak Topic Predictor
-                </h3>
-
-                <p>
-                    AI analyzes your mistakes automatically.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-black py-8 text-center text-gray-400">
-        © 2026 GATE 2027 Preparation Portal
+    <footer class="bg-black py-6 text-center text-gray-400">
+      © 2026 GATE Prep
     </footer>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
